@@ -32,7 +32,7 @@ jd_def["j_prefix_key"] = {
 }
 ```
 
-Here's an example of of how Bloodstone is defined so you can look at the general structure:
+Here's an example of how Bloodstone is defined so you can look at the general structure:
 
 ```lua
 jd_def["j_bloodstone"] = {
