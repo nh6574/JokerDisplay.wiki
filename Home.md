@@ -35,43 +35,45 @@ jd_def["j_prefix_key"] = {
 Here's an example of of how Bloodstone is defined so you can look at the general structure:
 
 ```lua
-text = {
-    { ref_table = "card.joker_display_values", ref_value = "count" },
-    { text = "x",                              scale = 0.35 },
-    {
-        border_nodes = {
-            { text = "X" },
-            { ref_table = "card.ability.extra", ref_value = "Xmult" }
+jd_def["j_bloodstone"] = {
+    text = {
+        { ref_table = "card.joker_display_values", ref_value = "count" },
+        { text = "x",                              scale = 0.35 },
+        {
+            border_nodes = {
+                { text = "X" },
+                { ref_table = "card.ability.extra", ref_value = "Xmult" }
+            }
         }
-    }
-},
-reminder_text = {
-    { text = "(" },
-    { ref_table = "card.joker_display_values", ref_value = "localized_text", colour = lighten(G.C.SUITS["Hearts"], 0.35) },
-    { text = ")" }
-},
-extra = {
-    {
+    },
+    reminder_text = {
         { text = "(" },
-        { ref_table = "card.joker_display_values",                              ref_value = "odds" },
-        { text = " in " .. G.P_CENTERS["j_bloodstone"].config.extra.odds .. ")" },
-    }
-},
-extra_config = { colour = G.C.GREEN, scale = 0.3 },
-calc_function = function(card)
-    local count = 0
-    local hand = next(G.play.cards) and G.play.cards or G.hand.highlighted
-    local text, _, scoring_hand = JokerDisplay.evaluate_hand(hand)
-    for k, v in pairs(scoring_hand) do
-        if v:is_suit("Hearts") then
-            count = count +
-                JokerDisplay.calculate_card_triggers(v, not (text == 'Unknown') and scoring_hand or nil)
+        { ref_table = "card.joker_display_values", ref_value = "localized_text", colour = lighten(G.C.SUITS["Hearts"], 0.35) },
+        { text = ")" }
+    },
+    extra = {
+        {
+            { text = "(" },
+            { ref_table = "card.joker_display_values",                              ref_value = "odds" },
+            { text = " in " .. G.P_CENTERS["j_bloodstone"].config.extra.odds .. ")" },
+        }
+    },
+    extra_config = { colour = G.C.GREEN, scale = 0.3 },
+    calc_function = function(card)
+        local count = 0
+        local hand = next(G.play.cards) and G.play.cards or G.hand.highlighted
+        local text, _, scoring_hand = JokerDisplay.evaluate_hand(hand)
+        for k, v in pairs(scoring_hand) do
+            if v:is_suit("Hearts") then
+                count = count +
+                    JokerDisplay.calculate_card_triggers(v, not (text == 'Unknown') and scoring_hand or nil)
+            end
         end
+        card.joker_display_values.count = count
+        card.joker_display_values.odds = G.GAME and G.GAME.probabilities.normal or 1
+        card.joker_display_values.localized_text = localize("Hearts", 'suits_plural')
     end
-    card.joker_display_values.count = count
-    card.joker_display_values.odds = G.GAME and G.GAME.probabilities.normal or 1
-    card.joker_display_values.localized_text = localize("Hearts", 'suits_plural')
-end
+}
 ```
 
 ## Definition Documentation
