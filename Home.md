@@ -461,6 +461,7 @@ Returns:
 -- Sock and Buskin
 -- Retriggers once if it's a face card.
 retrigger_function = function(card, scoring_hand, held_in_hand)
+    if held_in_hand then return 0 end
     return card:is_face() and 1 or 0
 end
 ```
