@@ -447,11 +447,13 @@ This function is used to calculate card retriggers caused by the Joker.
 
 Parameters:
 
-`card`: (table) The Playing Card being calculated. (Will not be debuffed)
+`playing_card`: (table) The Playing Card being calculated. (Will not be debuffed)
 
 `scoring_hand`: (table?) The hand being (or about to be) scored. `nil` if poker hand is unknown (i.e. there are facedowns)
 
 `held_in_hand`: (boolean?) If the card is held in hand and not being played.
+
+`joker_card`: (table) The Joker Card that's causing the retriggers. (Will not be debuffed)
 
 Returns:
 
@@ -460,9 +462,9 @@ Returns:
 ```lua
 -- Sock and Buskin
 -- Retriggers once if it's a face card.
-retrigger_function = function(card, scoring_hand, held_in_hand)
+retrigger_function = function(playing_card, scoring_hand, held_in_hand, joker_card)
     if held_in_hand then return 0 end
-    return card:is_face() and 1 or 0
+    return playing_card:is_face() and 1 or 0
 end
 ```
 
