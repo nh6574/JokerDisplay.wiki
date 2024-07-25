@@ -475,6 +475,7 @@ This function is used to add extra modifiers to other Jokers. I.e. extra chips, 
 Parameters:
 
 `card`: (table) The Joker being calculated
+`mod_joker`: (table) The Joker that applies the modifier
 
 Returns:
 
@@ -483,7 +484,7 @@ Returns:
 ```lua
 -- Baseball Card
 -- Adds X Mult if Joker is Uncommon
-mod_function = function(card)
-    return { x_mult = (card.config.center.rarity == 2 and G.P_CENTERS["j_baseball"].config.extra or nil) }
+mod_function = function(card, mod_joker)
+    return { x_mult = (card.config.center.rarity == 2 and mod_joker.ability.extra or nil) }
 end
 ```
