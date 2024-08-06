@@ -475,6 +475,7 @@ This function is used to add extra modifiers to other Jokers. I.e. extra chips, 
 Parameters:
 
 `card`: (table) The Joker being calculated
+
 `mod_joker`: (table) The Joker that applies the modifier
 
 Returns:
