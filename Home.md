@@ -9,7 +9,7 @@ If you are adding support in your mod, first you want to check if the player has
 In Steamodded 1.0 it can be done like this:
 
 ```lua
-if SMODS.Mods["JokerDisplay"] and _G["JokerDisplay"] then
+if JokerDisplay then
     -- Definition code
 end
 ```
@@ -17,8 +17,8 @@ end
 It's also recommended to write the definitions in a separate file so they don't take too much space in your code. This can be done with NFS.
 
 ```lua
-if SMODS.Mods["JokerDisplay"] and _G["JokerDisplay"] then
-    NFS.load(SMODS.current_mod.path .. "joker_display_definitions.lua")()
+if JokerDisplay then
+    SMODS.load_path("joker_display_definitions.lua")()
 end
 ```
 
