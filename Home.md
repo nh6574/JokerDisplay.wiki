@@ -81,4 +81,4 @@ jd_def["j_bloodstone"] = {
 }
 ```
 
-Check the [documentation](01.Joker Definitions.md) for more info
+Check the [documentation](https://github.com/nh6574/JokerDisplay/wiki/01.-Joker-Definitions) for more info
