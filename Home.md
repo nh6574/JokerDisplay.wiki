@@ -6,15 +6,13 @@ If you want to add support for another mod or edit how vanilla Jokers look, it's
 
 If you are adding support in your mod, first you want to check if the player has JokerDisplay installed and that the main JokerDisplay object is loaded.
 
-In Steamodded 1.0 it can be done like this:
-
 ```lua
 if JokerDisplay then
     -- Definition code
 end
 ```
 
-It's also recommended to write the definitions in a separate file so they don't take too much space in your code. This can be done with NFS.
+It's also recommended to write the definitions in a separate file so they don't take too much space in your code. This can be done using `SMODS.load_path`.
 
 ```lua
 if JokerDisplay then
