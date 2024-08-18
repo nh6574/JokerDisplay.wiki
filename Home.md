@@ -80,3 +80,5 @@ jd_def["j_bloodstone"] = {
     end
 }
 ```
+
+Check the [documentation](01.Joker Definitions.md) for more info
