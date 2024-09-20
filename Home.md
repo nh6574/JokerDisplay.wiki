@@ -12,11 +12,11 @@ if JokerDisplay then
 end
 ```
 
-It's also recommended to write the definitions in a separate file so they don't take too much space in your code. This can be done using `SMODS.load_path`.
+It's also recommended to write the definitions in a separate file so they don't take too much space in your code. This can be done using `SMODS.load_file`.
 
 ```lua
 if JokerDisplay then
-    SMODS.load_path("joker_display_definitions.lua")()
+    SMODS.load_file("joker_display_definitions.lua")()
 end
 ```
 
