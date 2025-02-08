@@ -30,7 +30,7 @@ jd_def["j_prefix_key"] = {
 }
 ```
 
-OR from version 1.8.1 you can now do this:
+From version 1.8.1 you can now do this if you don't want to have your definitions separated from your Joker initialization:
 
 ```lua
 SMODS.Joker{
