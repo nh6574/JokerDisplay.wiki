@@ -36,12 +36,15 @@ From version 1.8.1 you can now do this if you don't want to have your definition
 SMODS.Joker{
     -- Your code
     joker_display_def = function(JokerDisplay)
+        ---@type JDJokerDefinition
         return {
             -- Definition
         }
     end
 }
 ```
+
+(add `---@type JDJokerDefinition` for better autocomplete with the Lua LSP)
 
 Here's an example of how Bloodstone is defined so you can look at the general structure:
 
