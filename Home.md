@@ -96,3 +96,21 @@ jd_def["j_bloodstone"] = {
 ```
 
 Check the [documentation](https://github.com/nh6574/JokerDisplay/wiki/01.-Joker-Definitions) for more info.
+
+## Adding new CardAreas
+
+From version 1.8.5 you can hook `JokerDisplay.get_display_areas()` to add additional CardAreas for displays and calculations
+Note: This can lag the game depending on the amount of cards in the area.
+
+```lua
+if JokerDisplay then
+    local jd_get_display_areas_ref = JokerDisplay.get_display_areas
+    function JokerDisplay.get_display_areas()
+        local ret = jd_get_display_areas_ref()
+        if G.consumeables then
+            table.insert(ret, G.consumeables)
+        end
+        return ret
+    end
+end
+```
