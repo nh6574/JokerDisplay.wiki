@@ -2,7 +2,7 @@
 
 ## Getting Started
 
-If you want to add support for another mod or edit how vanilla Jokers look, it's recommended that you first look at how Jokers are already defined in [display_definitions.lua](https://github.com/nh6574/JokerDisplay/blob/main/display_definitions.lua).
+If you want to add support for another mod or edit how vanilla Jokers look, it's recommended that you first look at how Jokers are already defined in [display_definitions.lua](https://github.com/nh6574/JokerDisplay/blob/main/definitions/display_definitions.lua).
 
 If you are adding support in your mod, first you want to check if the player has JokerDisplay installed and that the main JokerDisplay object is loaded.
 
